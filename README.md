@@ -1,41 +1,142 @@
-# Scanly
+# Scanly – Smart Document Scanner
 
-A small document scanner built with Python, OpenCV and Streamlit.
+A smart document scanner built using **Python, OpenCV, and Streamlit**. Scanly transforms ordinary document photographs into cleaner, enhanced digital scans using computer vision and image processing techniques.
 
-## Features
-- Automatic page detection, with manual corner adjustment
-- Perspective correction to a top-down view
-- Black and white, grayscale, enhanced and original colour filters
-- Upload or camera input, original and scan side by side
-- PNG and PDF download
+<p align="center">
+  <a href="https://scanly-mppwcrntdtk3lxj9vdrxki.streamlit.app/">
+    <strong>🚀 Try Scanly Live</strong>
+  </a>
+</p>
 
-## Run locally
-Needs Python 3.12 or newer.
+## 📸 Project Preview
 
-    python -m venv .venv
-    .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-    pip install -r requirements.txt
-    streamlit run app.py
+<!-- Add your demo image to assets/scanly-demo.png -->
+<img width="1157" height="736" alt="WhatsApp Image 2026-12-30 at 4 19 51 PM" src="https://github.com/user-attachments/assets/70b3c7d6-6cf8-42ba-b5fe-876d8ed289c7" />
 
-## Use
-1. Upload a photo or take one.
-2. If the pink outline is wrong, turn on "Adjust corners".
-3. Pick a filter and download.
+<p align="center">
+  <img src="assets/scanly-demo.png" alt="Scanly document scanner before and after comparison" width="850">
+</p>
 
-For best detection, show all four corners on a contrasting background.
+## ✨ Features
 
-## Tests
-    pip install -r requirements-dev.txt
-    python -m pytest
+- **Document Image Processing:** Process photographs of handwritten notes and documents.
+- **Computer Vision:** Use OpenCV-based image processing techniques to identify and process document regions.
+- **Perspective Correction:** Transform document images towards a top-down scanned view.
+- **Image Enhancement:** Improve readability with high-contrast, black-and-white processing.
+- **Interactive Interface:** Upload and process images through a simple Streamlit web application.
+- **Live Deployment:** Access the application online without installing it locally.
 
-## Project layout
-- `app.py`: interface and file export
-- `scanner/detector.py`: edge and corner detection
-- `scanner/transform.py`: perspective correction
-- `scanner/filters.py`: scan filters
+## 🛠️ Tech Stack
 
-## Limits
-Detection can fail on low contrast, busy backgrounds, curled pages or hidden corners.
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| OpenCV | Image processing and computer vision |
+| NumPy | Numerical and array operations |
+| Streamlit | Interactive web interface |
+| Git | Version control |
+| GitHub | Source code hosting |
+| Streamlit Community Cloud | Application deployment |
 
-## Screenshots
-Add images to a `screenshots/` folder and link them here.
+## ⚙️ How It Works
+
+Scanly uses a computer vision workflow to turn a regular document photograph into a processed scan.
+
+1. **Image Input:** Upload an image containing a document.
+2. **Preprocessing:** Prepare the image for computer vision operations.
+3. **Edge Detection:** Identify prominent edges in the image.
+4. **Contour Detection:** Locate the document boundary.
+5. **Perspective Transformation:** Correct the document's perspective to produce a top-down view.
+6. **Image Enhancement:** Apply image processing techniques to improve contrast and readability.
+7. **Output:** Display the processed document.
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/scanly.git
+cd scanly
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser, usually at:
+
+```text
+http://localhost:8501
+```
+
+## 📁 Project Structure
+
+```text
+scanly/
+│
+├── app.py
+├── scanner/
+│   ├── __init__.py
+│   ├── detection.py
+│   ├── transform.py
+│   └── filters.py
+│
+├── tests/
+├── assets/
+│   └── scanly-demo.png
+│
+├── requirements.txt
+├── requirements-dev.txt
+├── .gitignore
+└── README.md
+```
+
+## 🧠 Concepts Explored
+
+- Image preprocessing
+- Grayscale conversion
+- Gaussian blur
+- Canny edge detection
+- Contour detection
+- Four-point perspective transformation
+- Image thresholding
+- Python application development
+- Web application deployment
+
+## 🌐 Live Application
+
+**Try Scanly:** https://scanly-mppwcrntdtk3lxj9vdrxki.streamlit.app/
+
+## 🎯 Project Goal
+
+The goal of Scanly is to explore practical computer vision techniques by building a useful, accessible document-scanning application. It combines image processing, Python development, and web deployment into one end-to-end project.
+
+---
+
+**Built with Python, OpenCV, and Streamlit.**
